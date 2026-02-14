@@ -10,6 +10,7 @@ import aiohttp
 import voluptuous as vol
 
 from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.helpers.network import get_url
 import homeassistant.helpers.config_validation as cv
 
 _LOGGER = logging.getLogger(__name__)
@@ -86,7 +87,7 @@ async def async_setup_services(hass: HomeAssistant):
         try:
             # Handle relative URLs (Home Assistant internal URLs)
             if entity_picture.startswith("/"):
-                base_url = hass.config.api.base_url
+                base_url = get_url(hass, prefer_external=False)
                 image_url = f"{base_url}{entity_picture}"
             else:
                 image_url = entity_picture
