@@ -1,0 +1,20 @@
+process_album_art:
+  name: Process Album Art
+  description: Download and process album artwork from a media player for e-ink display (224x224 BMP, 2-color dithered)
+  fields:
+    entity_id:
+      name: Media Player Entity
+      description: The media player entity to get album art from
+      required: true
+      example: "media_player.office"
+      selector:
+        entity:
+          domain: media_player
+    output_filename:
+      name: Output Filename
+      description: Filename to save in /config/www/ directory
+      required: false
+      default: "album_art.bmp"
+      example: "album_art.bmp"
+      selector:
+        text:
